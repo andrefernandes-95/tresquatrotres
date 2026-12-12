@@ -15,3 +15,5 @@ export const databaseProvider = {
     });
   },
 };
+
+export type Database = ReturnType<typeof databaseProvider.useFactory>;
