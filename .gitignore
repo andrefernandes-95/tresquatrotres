@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Builds, Caches
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.turbo/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS and Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Temp Files
+*.swp
