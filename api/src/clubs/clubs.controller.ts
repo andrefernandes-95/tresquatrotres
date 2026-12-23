@@ -1,6 +1,14 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ClubsService } from './clubs.service.js';
 import { CreateClubDto } from './dto/create-club.dto.js';
+import { Errors } from '../constants/errors.js';
 
 @Controller('clubs')
 export class ClubsController {
@@ -9,6 +17,15 @@ export class ClubsController {
   @Get()
   findAll() {
     return this.clubsService.findAll();
+  }
+
+  @Get('by-domain')
+  findByDomain(@Query('hostname') hostname?: string) {
+    if (!hostname?.trim()) {
+      throw new BadRequestException(Errors.HOSTNAME_REQUIRED);
+    }
+
+    return this.clubsService.findByHostname(hostname);
   }
 
   @Post()
