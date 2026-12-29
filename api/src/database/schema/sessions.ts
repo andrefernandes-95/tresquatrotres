@@ -21,4 +21,7 @@ export const sessions = pgTable('sessions', {
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),
+  lastActivityAt: timestamp('last_activity_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });
